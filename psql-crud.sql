@@ -1,5 +1,5 @@
 INSERT INTO companies (company_name, active)
-VALUES ('Acme Corp', TRUE);
+VALUES ('Some Corporation', TRUE);
 
 INSERT INTO categories (category_name)
 VALUES ('Electronics');
@@ -42,7 +42,7 @@ WHERE p.product_id = 1;
 SELECT * FROM warranties WHERE warranty_id = 1;
 
 UPDATE companies
-SET company_name = 'Acme Corporation', active = FALSE
+SET company_name = 'Some Corporation', active = FALSE
 WHERE company_id = 1;
 
 UPDATE categories
@@ -50,7 +50,7 @@ SET category_name = 'Mobile Devices'
 WHERE category_id = 1;
 
 UPDATE products
-SET description = 'Updated 5G smartphone model',
+SET description = 'Latest 5G smartphone',
     price = 649.99,
     active = TRUE
 WHERE product_id = 1;
