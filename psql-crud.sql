@@ -1,10 +1,10 @@
-CREATE TABLE IF NOT EXISTS Companies (
+CREATE TABLE IF NOT EXISTS companies (
   company_id SERIAL PRIMARY KEY,
   company_name VARCHAR UNIQUE NOT NULL,
   active BOOLEAN DEFAULT TRUE
 );
 
-CREATE TABLE IF NOT EXISTS Products (
+CREATE TABLE IF NOT EXISTS products (
   product_id SERIAL PRIMARY KEY,
   product_name VARCHAR UNIQUE NOT NULL,
   company_id INT REFERENCES companies(company_id) ON DELETE CASCADE,
@@ -13,18 +13,18 @@ CREATE TABLE IF NOT EXISTS Products (
   active BOOLEAN DEFAULT TRUE
 );
 
-CREATE TABLE IF NOT EXISTS Warranties (
+CREATE TABLE IF NOT EXISTS warranties (
   warranty_id SERIAL PRIMARY KEY,
   warranty_months INT NOT NULL,
   product_id INT REFERENCES products(product_id) ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS Categories (
+CREATE TABLE IF NOT EXISTS categories (
   category_id SERIAL PRIMARY KEY,
   category_name VARCHAR UNIQUE NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS ProductsCategoriesXref (
+CREATE TABLE IF NOT EXISTS productscategoriesxref (
   product_id INT REFERENCES products(product_id) ON DELETE CASCADE,
   category_id INT REFERENCES categories(category_id) ON DELETE CASCADE,
   PRIMARY KEY(product_id, category_id)
