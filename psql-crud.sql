@@ -1,3 +1,36 @@
+CREATE TABLE IF NOT EXISTS Companies (
+  company_id SERIAL PRIMARY KEY,
+  company_name VARCHAR UNIQUE NOT NULL,
+  active BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS Products (
+  product_id SERIAL PRIMARY KEY,
+  product_name VARCHAR UNIQUE NOT NULL,
+  company_id INT REFERENCES companies(company_id) ON DELETE CASCADE,
+  description VARCHAR,
+  price FLOAT,
+  active BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS Warranties (
+  warranty_id SERIAL PRIMARY KEY,
+  warranty_months INT NOT NULL,
+  product_id INT REFERENCES products(product_id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Categories (
+  category_id SERIAL PRIMARY KEY,
+  category_name VARCHAR UNIQUE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ProductsCategoriesXref (
+  product_id INT REFERENCES products(product_id) ON DELETE CASCADE,
+  category_id INT REFERENCES categories(category_id) ON DELETE CASCADE,
+  PRIMARY KEY(product_id, category_id)
+);
+
+
 INSERT INTO companies (company_name, active)
 VALUES ('Some Corporation', TRUE);
 
